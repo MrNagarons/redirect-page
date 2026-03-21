@@ -121,6 +121,13 @@
             flex-direction: column;
             align-items: center;
             gap: 24px;
+            transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        /* Эффект наведения для самой карточки */
+        .glass-panel:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 32px 64px var(--glass-shadow);
         }
 
         .icon-container {
@@ -133,6 +140,13 @@
             align-items: center;
             box-shadow: 0 10px 20px rgba(0, 122, 255, 0.3);
             margin-bottom: -8px;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        /* Эффект наведения карточки воздействует на иконку */
+        .glass-panel:hover .icon-container {
+            transform: scale(1.05);
+            box-shadow: 0 14px 28px rgba(0, 122, 255, 0.4);
         }
 
         .icon-container svg {
@@ -200,12 +214,14 @@
 
         .progress-container {
             position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
+            /* Исправление: отступы в 1px и расчет ширины гарантируют, что бар не выйдет за рамку */
+            bottom: 1px;
+            left: 1px;
+            width: calc(100% - 2px);
             height: 4px;
             background: rgba(0, 0, 0, 0.05);
-            border-radius: 0 0 28px 28px;
+            /* Скругление подстраивается под внутренний радиус панели (28px минус 1px бордера) */
+            border-radius: 0 0 27px 27px;
             overflow: hidden;
             display: none;
         }
