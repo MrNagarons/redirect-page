@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -16,7 +17,7 @@
             --btn-text: #ffffff;
             --btn-active: #005bb5;
             --system-red: #ff3b30;
-            
+
             --blob-1: #ff2a85;
             --blob-2: #8a2be2;
             --blob-3: #00c6ff;
@@ -33,7 +34,7 @@
             --btn-text: #ffffff;
             --btn-active: #0060d1;
             --system-red: #ff453a;
-            
+
             --blob-1: #d11a68;
             --blob-2: #5b159f;
             --blob-3: #008ebf;
@@ -100,9 +101,17 @@
         }
 
         @keyframes float {
-            0% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(30px, 50px) scale(1.1); }
-            100% { transform: translate(-40px, 20px) scale(0.9); }
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            50% {
+                transform: translate(30px, 50px) scale(1.1);
+            }
+
+            100% {
+                transform: translate(-40px, 20px) scale(0.9);
+            }
         }
 
         .glass-panel {
@@ -200,7 +209,7 @@
         .spinner {
             width: 20px;
             height: 20px;
-            border: 3px solid rgba(255,255,255,0.3);
+            border: 3px solid rgba(255, 255, 255, 0.3);
             border-radius: 50%;
             border-top-color: #fff;
             animation: spin 1s ease-in-out infinite;
@@ -209,7 +218,9 @@
         }
 
         @keyframes spin {
-            to { transform: rotate(360deg); }
+            to {
+                transform: rotate(360deg);
+            }
         }
 
         .progress-container {
@@ -236,9 +247,9 @@
             background: var(--btn-bg);
             transition: width 3s linear;
         }
-
     </style>
 </head>
+
 <body>
     <div class="background-container">
         <div class="blob"></div>
@@ -249,100 +260,25 @@
     <div class="glass-panel">
         <div class="icon-container" id="iconBox">
             <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z"/>
+                <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" />
             </svg>
         </div>
-        
+
         <h1 id="title">Redirecting</h1>
-        
+
         <a id="redirectLink" class="button" href="#" target="_self">
             <div class="spinner" id="btnSpinner"></div>
             <span id="btnText">Proceed Now</span>
         </a>
-        
+
         <p id="instructions">You will be redirected automatically in 3 seconds.</p>
-        
+
         <div class="progress-container" id="progressContainer">
             <div class="progress-bar-fill" id="progressBar"></div>
         </div>
     </div>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const updateTheme = (e) => {
-                document.documentElement.setAttribute('data-theme', e.matches ? 'dark' : 'light');
-            };
-            const darkModeMediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-            updateTheme(darkModeMediaQuery);
-            darkModeMediaQuery.addEventListener('change', updateTheme);
-
-            const currentURL = window.location.href;
-            let redirectTo = '';
-            
-            try {
-                const urlObj = new URL(currentURL);
-                redirectTo = urlObj.searchParams.get('redirect_to');
-            } catch (e) {
-            }
-
-            if (!redirectTo) {
-                redirectTo = decodeURIComponent(currentURL.split('redirect_to=')[1] || '');
-            }
-
-            const language = navigator.language || navigator.userLanguage;
-            const isRussian = language.startsWith('ru');
-
-            const titleText = isRussian ? 'Перенаправление' : 'Redirecting';
-            const buttonText = isRussian ? 'Перейти сейчас' : 'Proceed Now';
-            const instructionsText = isRussian
-                ? 'Вы будете перенаправлены автоматически через 3 секунды.\nЕсли ничего не происходит, нажмите кнопку.'
-                : 'You will be redirected automatically in 3 seconds.\nIf nothing happens, please click the button above.';
-            const errorText = isRussian 
-                ? 'Ссылка для перенаправления не найдена.' 
-                : 'No redirect link specified.';
-
-            document.getElementById('title').innerText = titleText;
-            const linkEl = document.getElementById('redirectLink');
-            const btnTextEl = document.getElementById('btnText');
-            const instructionsEl = document.getElementById('instructions');
-            const spinnerEl = document.getElementById('btnSpinner');
-            const iconBox = document.getElementById('iconBox');
-            const progressContainer = document.getElementById('progressContainer');
-            const progressBar = document.getElementById('progressBar');
-
-            if (redirectTo) {
-                btnTextEl.innerText = buttonText;
-                linkEl.href = redirectTo;
-                instructionsEl.innerText = instructionsText;
-                spinnerEl.style.display = 'block';
-                progressContainer.style.display = 'block';
-
-                setTimeout(() => {
-                    progressBar.style.width = '100%';
-                }, 50);
-
-                const redirectTimer = setTimeout(() => {
-                    window.location.href = redirectTo;
-                }, 3000);
-
-                linkEl.addEventListener('click', function () {
-                    clearTimeout(redirectTimer);
-                });
-            } else {
-                linkEl.style.display = 'none';
-                instructionsEl.innerText = errorText;
-                instructionsEl.style.color = 'var(--system-red)';
-                iconBox.style.background = 'var(--system-red)';
-                iconBox.style.boxShadow = '0 10px 20px rgba(255, 59, 48, 0.3)';
-                document.getElementById('title').innerText = isRussian ? 'Ошибка' : 'Error';
-                
-                iconBox.innerHTML = `
-                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12L19 6.41Z"/>
-                    </svg>
-                `;
-            }
-        });
-    </script>
+    <script src="decrypt.js"></script>
 </body>
-</html>
+
+</html> 
